@@ -31,9 +31,8 @@ The dataset itself is realistic but messy in places, which made it a good candid
 │ ├── q6_ship_mode.png
 │ ├── q7_margin_by_market.png
 │ ├── q8_profit_by_segment.png
-│ └── dashboard_final_global_superstore.png
-├── LICENSE
-└── README.md
+└── dashboard_final_global_superstore.png
+
 ```
 
 
