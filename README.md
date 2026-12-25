@@ -16,10 +16,10 @@ I did this project during my internship at Sopra Solutions, using a public Kaggl
 | 2 | Which product category earns the most? | Technology, with $663,779. Tables is the only sub-category that loses money (-$64,083). |
 | 3 | In which regions are sales declining? | None between 2011 and 2014. North Asia (-21.7%) and West (-5.4%) dipped in 2012 only. |
 | 4 | Are discounts linked to profit? | Yes. Average profit turns negative above a 20% discount. |
-| 5 | Who are the best customers? | Frequent buyers: 29.4 orders on average, against 14.7 for the rest. |
+| 5 | Who are the best customers? | Those with bigger orders: $734 per order on average, against $464 for the rest. |
 | 6 | Does the shipping mode change profit? | Very little: $27.73 to $28.94 per order line, depending on the mode. |
 | 7 | Which market has the best margin? | Canada, with 26.62%, but on very small sales. EMEA is the lowest, with 5.45%. |
-| 8 | Does the customer segment change profit per order? | Very little: $57.18 to $59.10, depending on the segment. |
+| 8 | Does the customer segment change profit per order? | Very little: $56.31 to $58.73, depending on the segment. |
 
 ## Dashboard
 
@@ -66,11 +66,18 @@ The overall correlation is moderate (r = -0.316), but the averages by range show
 
 ### 5. Best customers
 
-![Segments and markets of the top 10% of customers](charts/q5_top_customer_profile.png)
+![Top 10% of customers: segments, number of orders and sales per order](charts/q5_top_customer_profile.png)
 
-The top 10% of customers (159 of 1,590) bring in 26.9% of revenue. They place about twice as many orders as the other customers. Just over half of them (51.6%) are in the Consumer segment, so the best customers are not mainly companies.
+The top 10% of customers (80 of 795) bring in 16.7% of revenue.
 
-The market chart on the right keeps only the first market found for each customer, although a customer can buy in several markets, so it should be read with caution.
+| Average per customer | Top 10% | Other customers | Difference |
+|---|---:|---:|---:|
+| Sales per order | $734 | $464 | +58% |
+| Number of orders | 36.6 | 31.9 | +15% |
+
+They stand out mainly by the size of their orders. More than half of them (56.2%) are in the Consumer segment, close to its share of all customers (51.4%), so the best customers are not mainly companies.
+
+**Data trap:** the dataset has 1,590 Customer IDs but only 795 names. Every name has exactly two IDs, almost always used in different markets. Counting by ID would split each customer in two and make the best customers look twice as frequent as the others, so this analysis groups them by name.
 
 ### 6. Shipping mode
 
@@ -103,13 +110,13 @@ Canada has only 384 order lines out of 51,290, so its margin may not hold at a l
 
 ![Profit per order by customer segment](charts/q8_profit_by_segment.png)
 
-Average profit per order is $59.10 for Home Office, $57.50 for Corporate and $57.18 for Consumer.
+Average profit per order is $58.73 for Home Office, $57.07 for Corporate and $56.31 for Consumer.
 
 ## Recommendations
 
 1. **Review discounts above 20%.** Require an approval or set a cap, and test the effect on sales volume first.
 2. **Review how Tables are sold**, starting with their prices and discounts.
-3. **Reward repeat customers in every segment**, because the best customers stand out by how often they order.
+3. **Test offers that increase the size of orders**, such as bundles, in every segment. The best customers stand out by how much they spend per order.
 4. **Prepare stock and marketing before the strong August to December period.**
 5. **Find out why EMEA's margin is so low** before investing more there.
 
@@ -130,12 +137,15 @@ Source: [Global Superstore dataset](https://www.kaggle.com/datasets/apoorvaappz/
 | Missing values | Postal Code empty in 80.51% of rows | Left empty and not used in the analysis |
 | Extreme values | 1.7% to 19.0% of rows, depending on the column | Kept, because large sales and losses are part of the question |
 | Shipping before ordering | No case | Nothing to correct |
+| Customer IDs | Two IDs for each customer name | Customers grouped by name in question 5 |
+| Order IDs | 659 are shared by several customers | One order = Order ID + Customer ID in question 8 |
 
 Four columns were added: order year, order month, order year and month, and the number of days between order and shipping.
 
 ## Limits
 
 - **A link is not proof.** The analysis does not isolate the effect of discounts from the product, the market or other factors.
+- **Customers are identified by name.** Two different people with the same name would be counted as one.
 - **Region names mix markets.** Names such as Central, North and South are used in more than one market.
 - **Shipping date is not delivery date.** The dataset does not say when the customer received the order.
 - **Local costs are unknown.** Market margins only reflect the profit recorded in the dataset.
